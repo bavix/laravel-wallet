@@ -16,10 +16,9 @@ laravel-wallet - It's easy to work with a virtual wallet.
 
 ### Support Policy
 
-| Version | Laravel             | PHP         | Release date | End of improvements | End of support |
-| ------- | ------------------- | ----------- | ------------ | ------------------- | -------------- |
-| 12.x    | ^13.0               | 8.3,8.4,8.5 | Apr 18, 2026 | May 1, 2028         | Sep 6, 2028    |
-| 11.x    | ^11.0, ^12.0, ^13.0 | 8.3,8.4,8.5 | Mar 14, 2024 | May 1, 2026         | Sep 6, 2026    |
+| Version | Laravel             | PHP             | Release date | End of improvements | End of support |
+| ------- | ------------------- | --------------- | ------------ | ------------------- | -------------- |
+| 12.x    | ^13.0               | 8.3,8.4,8.5,8.6 | Apr 18, 2026 | May 1, 2028         | Sep 6, 2028    |
 
 ### Upgrade Guide
 
