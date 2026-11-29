@@ -1,5 +1,42 @@
 # Changelog
 
+## 12.1.3 - 2026-11-29
+
+### What's Changed
+
+* Update rector/rector requirement from 2.6.7 to 2.7.0 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1158
+* Update larastan/larastan requirement from 3.12.3 to 3.13.1 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1157
+* Update driftingly/rector-laravel requirement from 2.6.2 to 2.7.0 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1159
+* Update larastan/larastan requirement from 3.13.1 to 3.13.2 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1160
+* Update symplify/easy-coding-standard requirement from 13.3.8 to 13.3.9 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1161
+* Update phpstan/phpstan requirement from 2.3.1 to 2.3.2 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1162
+* Bump vitepress from 2.0.0-alpha.20 to 2.0.0-alpha.21 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1163
+* Update rector/rector requirement from 2.7.0 to 2.8.1 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1164
+* Update symplify/easy-coding-standard requirement from 13.3.9 to 13.3.11 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1165
+* Update phpstan/phpstan requirement from 2.3.2 to 2.3.3 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1166
+* Update driftingly/rector-laravel requirement from 2.7.0 to 2.7.3 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1167
+* Update ergebnis/phpstan-rules requirement from 2.14.2 to 2.17.0 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1168
+* Update symplify/easy-coding-standard requirement from 13.3.11 to 13.3.12 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1169
+* Update phpstan/phpstan requirement from 2.3.3 to 2.3.4 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1170
+* Update symplify/easy-coding-standard requirement from 13.3.12 to 13.3.15 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1175
+* Update larastan/larastan requirement from 3.13.2 to 3.14.0 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1172
+* Update phpstan/phpstan requirement from 2.3.4 to 2.3.5 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1173
+* Update rector/rector requirement from 2.8.3 to 2.8.4 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1176
+* Update ergebnis/phpstan-rules requirement from 2.17.0 to 2.17.1 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1177
+* Update symplify/easy-coding-standard requirement from 13.3.15 to 13.3.17 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1178
+* Update phpstan/phpstan requirement from 2.3.5 to 2.3.6 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1180
+* Update symplify/easy-coding-standard requirement from 13.3.17 to 13.3.19 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1182
+* Update rector/rector requirement from 2.8.4 to 2.8.5 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1181
+* Update larastan/larastan requirement from 3.14.0 to 3.15.0 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1179
+* Update phpstan/phpstan requirement from 2.3.6 to 2.3.7 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1183
+* Update ergebnis/phpstan-rules requirement from 2.17.1 to 2.18.0 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1184
+* Update symplify/easy-coding-standard requirement from 13.3.19 to 13.3.23 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1185
+* Update ergebnis/phpstan-rules requirement from 2.18.0 to 2.19.0 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1188
+* Update symplify/easy-coding-standard requirement from 13.3.23 to 13.3.25 by [@dependabot](https://github.com/dependabot)[bot] in https://github.com/bavix/laravel-wallet/pull/1187
+* php8.6 by [@rez1dent3](https://github.com/rez1dent3) in https://github.com/bavix/laravel-wallet/pull/1189
+
+**Full Changelog**: https://github.com/bavix/laravel-wallet/compare/12.1.2...12.1.3
+
 ## 12.1.2 - 2026-10-22
 
 ### What's Changed
