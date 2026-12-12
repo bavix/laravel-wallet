@@ -23,6 +23,10 @@ final class ConcurrentPaymentTest extends TestCase
         $payer = BuyerFactory::new()->create();
         /** @var Buyer $receiver */
         $receiver = BuyerFactory::new()->create();
+        if ($receiver->wallet->getConnection()->getDriverName() === 'sqlite') {
+            self::markTestSkipped('Balances are written as is on SQLite.');
+        }
+
         $payer->deposit(100);
         $receiver->deposit(100);
 

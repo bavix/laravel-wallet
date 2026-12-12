@@ -277,4 +277,20 @@ final class BalanceTest extends TestCase
         self::assertSame($wallet->getKey(), $wallet->wallet->wallet->getKey());
         self::assertSame($wallet->getKey(), $wallet->wallet->wallet->wallet->getKey());
     }
+
+    public function test_balance_beyond_64_bit_is_stored_exactly(): void
+    {
+        /** @var Buyer $buyer */
+        $buyer = BuyerFactory::new()->create();
+        $buyer->deposit('9223372036854775808');
+        $buyer->withdraw('9223372036854775807');
+
+        $stored = $buyer->wallet->newQuery()
+            ->whereKey($buyer->wallet->getKey())
+            ->toBase()
+            ->value('balance');
+        self::assertIsNumeric($stored);
+        self::assertSame('1', (string) $stored);
+        self::assertSame(1, $buyer->balanceInt);
+    }
 }

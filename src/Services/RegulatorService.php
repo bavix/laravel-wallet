@@ -115,7 +115,10 @@ final class RegulatorService implements RegulatorServiceInterface
 
             $balances[$wallet->getKey()] = $this->amount($wallet);
             $incrementValues[$wallet->uuid] = $this->diff($wallet);
-            if (! array_key_exists($wallet->uuid, $this->synced)) {
+            if (
+                ! array_key_exists($wallet->uuid, $this->synced)
+                && $wallet->getConnection()->getDriverName() !== 'sqlite'
+            ) {
                 $changes[$wallet->getKey()] = $diffValue;
             }
         }
@@ -133,7 +136,8 @@ final class RegulatorService implements RegulatorServiceInterface
         $columnsByWalletId = $this->walletBatchProjector->project($balances, $walletsById);
 
         // Add the change instead of writing the balance read from the cache: a wallet that only receives money is
-        // not locked yet, so another process may have paid into it since. Balances set with sync() are written as is.
+        // not locked yet, so another process may have paid into it since. Balances set with sync() are written as is,
+        // and so is every balance on SQLite, which adds numbers beyond 64-bit integers as floats and has one writer.
         $exactBalances = array_diff_key($balances, $changes);
         if ($exactBalances !== []) {
             $this->walletRepository->updateBalances($exactBalances, $columnsByWalletId);
