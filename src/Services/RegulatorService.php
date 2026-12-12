@@ -29,6 +29,13 @@ final class RegulatorService implements RegulatorServiceInterface
      */
     private array $multiIncrease = [];
 
+    /**
+     * Wallets whose balance was set with sync(), as refreshBalance() does.
+     *
+     * @var array<string, true>
+     */
+    private array $synced = [];
+
     public function __construct(
         private readonly BalanceUpdatedEventAssemblerInterface $balanceUpdatedEventAssembler,
         private readonly WalletBatchProjectorInterface $walletBatchProjector,
@@ -42,7 +49,7 @@ final class RegulatorService implements RegulatorServiceInterface
 
     public function forget(Wallet $wallet): bool
     {
-        unset($this->wallets[$wallet->uuid]);
+        unset($this->wallets[$wallet->uuid], $this->synced[$wallet->uuid]);
 
         return $this->storageService->forget($wallet->uuid);
     }
@@ -66,6 +73,7 @@ final class RegulatorService implements RegulatorServiceInterface
     public function sync(Wallet $wallet, float|int|string $value): bool
     {
         $this->persist($wallet);
+        $this->synced[$wallet->uuid] = true;
 
         return $this->storageService->sync(
             $wallet->uuid,
@@ -97,6 +105,7 @@ final class RegulatorService implements RegulatorServiceInterface
     public function committing(): void
     {
         $balances = [];
+        $changes = [];
         $incrementValues = [];
         foreach ($this->wallets as $wallet) {
             $diffValue = $this->diff($wallet);
@@ -106,6 +115,9 @@ final class RegulatorService implements RegulatorServiceInterface
 
             $balances[$wallet->getKey()] = $this->amount($wallet);
             $incrementValues[$wallet->uuid] = $this->diff($wallet);
+            if (! array_key_exists($wallet->uuid, $this->synced)) {
+                $changes[$wallet->getKey()] = $diffValue;
+            }
         }
 
         if ($balances === [] || $incrementValues === [] || $this->wallets === []) {
@@ -119,7 +131,17 @@ final class RegulatorService implements RegulatorServiceInterface
         }
 
         $columnsByWalletId = $this->walletBatchProjector->project($balances, $walletsById);
-        $this->walletRepository->updateBalances($balances, $columnsByWalletId);
+
+        // Add the change instead of writing the balance read from the cache: a wallet that only receives money is
+        // not locked yet, so another process may have paid into it since. Balances set with sync() are written as is.
+        $exactBalances = array_diff_key($balances, $changes);
+        if ($exactBalances !== []) {
+            $this->walletRepository->updateBalances($exactBalances, $columnsByWalletId);
+        }
+
+        if ($changes !== []) {
+            $this->walletRepository->incrementBalances($changes, $columnsByWalletId);
+        }
         $this->multiIncrease = $this->bookkeeperService->multiIncrease($this->wallets, $incrementValues);
     }
 

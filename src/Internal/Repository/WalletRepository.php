@@ -29,6 +29,24 @@ final readonly class WalletRepository implements WalletRepositoryInterface
      */
     public function updateBalances(array $data, array $columnsByWalletId = []): int
     {
+        return $this->writeBalances($data, $columnsByWalletId, false);
+    }
+
+    /**
+     * @param  non-empty-array<int, string|float|int>  $data
+     * @param  array<int, array<string, null|bool|float|int|string>>  $columnsByWalletId
+     */
+    public function incrementBalances(array $data, array $columnsByWalletId = []): int
+    {
+        return $this->writeBalances($data, $columnsByWalletId, true);
+    }
+
+    /**
+     * @param  non-empty-array<int, string|float|int>  $data
+     * @param  array<int, array<string, null|bool|float|int|string>>  $columnsByWalletId
+     */
+    private function writeBalances(array $data, array $columnsByWalletId, bool $increment): int
+    {
         $filteredColumnsByWalletId = [];
         foreach ($columnsByWalletId as $walletId => $columns) {
             if (! array_key_exists($walletId, $data)) {
@@ -44,7 +62,9 @@ final readonly class WalletRepository implements WalletRepositoryInterface
         if (count($data) === 1) {
             $walletId = key($data);
             $updatePayload = [
-                'balance' => current($data),
+                'balance' => $increment
+                    ? $this->wallet->getConnection()->raw('balance + ('.current($data).')')
+                    : current($data),
             ];
 
             $projected = $filteredColumnsByWalletId[$walletId]
@@ -59,7 +79,7 @@ final readonly class WalletRepository implements WalletRepositoryInterface
 
         $cases = [];
         foreach ($data as $walletId => $balance) {
-            $cases[] = 'WHEN id = '.$walletId.' THEN '.$balance;
+            $cases[] = 'WHEN id = '.$walletId.' THEN '.($increment ? 'balance + ('.$balance.')' : $balance);
         }
 
         $connection = $this->wallet->getConnection();

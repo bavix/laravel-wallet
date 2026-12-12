@@ -150,5 +150,12 @@ final class StateTest extends TestCase
         self::assertSame(0, (int) $regulator->diff($buyer->wallet));
         self::assertSame(10000, (int) $bookkeeper->amount($buyer->wallet));
         self::assertSame(10000, $buyer->balanceInt);
+
+        $stored = $buyer->wallet->newQuery()
+            ->whereKey($buyer->wallet->getKey())
+            ->toBase()
+            ->value('balance');
+        self::assertIsNumeric($stored);
+        self::assertSame(10000, (int) $stored);
     }
 }
